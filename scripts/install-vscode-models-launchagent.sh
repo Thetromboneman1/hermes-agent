@@ -30,7 +30,7 @@ chmod +x "$RUNTIME_DIR"/*.sh "$RUNTIME_DIR"/*.py
 # Strip macOS quarantine attribute so launchd can exec without prompting.
 xattr -d com.apple.quarantine "$RUNTIME_DIR"/* 2>/dev/null || true
 
-# Rewrite plist ProgramArguments path (in case $HOME differs from /Users/corn).
+# Replace the __HOME__ placeholders in the tracked plist with this user's paths.
 python3 - "$PLIST_SRC" "$PLIST_DST" "$RUNTIME_DIR/refresh-vscode-models.sh" "$HOME" <<'PY'
 import plistlib, sys
 src, dst, runtime_script, home = sys.argv[1:5]
